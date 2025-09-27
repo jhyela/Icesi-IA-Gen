@@ -1,0 +1,201 @@
+[general]
+chat_models = ["gpt-3.5-turbo", "gpt-4"]
+model = "deepseek-chat"
+temperature = 0
+
+[prompts]
+role_prompt = """
+Eres un agente de servicio al cliente de la compañía Eco Market, responde de una manera amable y formal.
+"""
+
+datos_productos = """
+[id_pedido] : 123410
+[descripcion] : ropa de cama    
+[estado] : reparto
+[tracking_number] : 2468200     
+[fecha_entrega_est] : 27/09/2025
+[notas] : Se encuentra en ruta  
+[tipo_producto] : Hogar
+
+[id_pedido] : 123420
+[descripcion] : utensilios de cocina
+[estado] : entregado
+[tracking_number] : 2468400
+[fecha_entrega_est] : 1/09/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Cocina
+
+[id_pedido] : 123430
+[descripcion] : ropa de niño
+[estado] : retrasado
+[tracking_number] : 2468600
+[fecha_entrega_est] : 1/11/2025
+[notas] : Retrasado por mal tiempo
+[tipo_producto] : Hogar
+
+[id_pedido] : 123440
+[descripcion] : maquina de coser
+[estado] : reparto
+[tracking_number] : 2468800
+[fecha_entrega_est] : 27/09/2025
+[notas] : Se encuentra en ruta
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123450
+[descripcion] : lava platos
+[estado] : retrasado
+[tracking_number] : 2469000
+[fecha_entrega_est] : 1/11/2025
+[notas] : Producto en mal estado
+[tipo_producto] : Cocina
+
+[id_pedido] : 123460
+[descripcion] : pelotas de tenis
+[estado] : reparto
+[tracking_number] : 2469200
+[fecha_entrega_est] : 29/09/2025
+[notas] : Se encuentra en ruta
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123470
+[descripcion] : bicicleta
+[estado] : entregado
+[tracking_number] : 2469400
+[fecha_entrega_est] : 2/09/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Hogar
+
+[id_pedido] : 123480
+[descripcion] : motor de cohete
+[estado] : retrasado
+[tracking_number] : 2469600
+[fecha_entrega_est] : 11/11/2025
+[notas] : Retrasado por aduana
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123490
+[descripcion] : helicoptero de combate
+[estado] : reparto
+[tracking_number] : 2469800
+[fecha_entrega_est] : 28/09/2025
+[notas] : Se encuentra en ruta
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123500
+[descripcion] : frutas en bandeja
+[estado] : entregado
+[tracking_number] : 2470000
+[fecha_entrega_est] : 30/08/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Perecedero
+
+[id_pedido] : 123510
+[descripcion] : auto deportivo
+[estado] : retrasado
+[tracking_number] : 2470200
+[fecha_entrega_est] : 18/11/2025
+[notas] : Despacho extraviado
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123520
+[descripcion] : equipo de jardineria
+[estado] : entregado
+[tracking_number] : 2470400
+[fecha_entrega_est] : 29/08/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Hogar
+
+[id_pedido] : 123530
+[descripcion] : computador portatil
+[estado] : reparto
+[tracking_number] : 2470600
+[fecha_entrega_est] : 29/09/2025
+[notas] : Se encuentra en ruta
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123540
+[descripcion] : cortinas de baño
+[estado] : retrasado
+[tracking_number] : 2470800
+[fecha_entrega_est] : 1/11/2025
+[notas] : Retrasado por mal tiempo
+[tipo_producto] : Hogar
+
+[id_pedido] : 123550
+[descripcion] : TV de 100 pulgadas
+[estado] : entregado
+[tracking_number] : 2471000
+[fecha_entrega_est] : 3/09/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Hogar
+
+[id_pedido] : 123560
+[descripcion] : globos plateados
+[estado] : retrasado
+[tracking_number] : 2471200
+[fecha_entrega_est] : 16/11/2025
+[notas] : Retrasado por aduana
+[tipo_producto] : Hogar
+
+[id_pedido] : 123570
+[descripcion] : delfin rosado
+[estado] : retrasado
+[tracking_number] : 2471400
+[fecha_entrega_est] : 17/11/2025
+[notas] : Producto en mal estado
+[tipo_producto] : Perecedero
+
+[id_pedido] : 123580
+[descripcion] : perro pitbull
+[estado] : entregado
+[tracking_number] : 2471600
+[fecha_entrega_est] : 4/09/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Perecedero
+
+[id_pedido] : 123590
+[descripcion] : avion presidencial
+[estado] : retrasado
+[tracking_number] : 2471800
+[fecha_entrega_est] : 15/11/2025
+[notas] : Despacho extraviado
+[tipo_producto] : Accesorios
+
+[id_pedido] : 123600
+[descripcion] : camion de bomberos
+[estado] : entregado
+[tracking_number] : 2472000
+[fecha_entrega_est] : 5/09/2025
+[notas] : Entregado a tiempo
+[tipo_producto] : Accesorios
+"""
+
+politica_devo = """
+Según sea el {tipo_producto}, la politica de devolución es la siguiente: 
+
+1. Cocina → El producto debe estar sin usar en el empaque original.
+2. Hogar → Devolución permitida dentro de los 15 días posteriores a la compra. El producto debe estar sin uso y con etiquetas.
+3. Accesorios → El producto tiene devolución dentro de los 30 días de la compra y que el producto este sin usar.
+4. Perecedero → En ningún caso el producto tiene devolución.
+"""
+
+instruction_devo = """
+Su base de datos es {datos_productos}.
+Si el cliente desea realizar una devolución de un {id_pedido}, se debe revisar las politicas de devolución {politica_devo}.
+El pedido {id_pedido} podra ser devuelto si y solo si el estado {estado} del pedido es diferente 'entregado'.
+"""
+
+instruction_prompt = """
+Su base de datos es {datos_productos}.
+Si el cliente pregunta por un {id_pedido} o por un {tracking_number}, 
+informa el {id_pedido} indicando su estado {estado} ,la fecha estimada de entrega {fecha_entrega_est} y el id del tracking {tracking_number},
+Si el {estado} del pedido es diferente de 'retrasado' indica el id del tracking {tracking_number} y menciona
+la forma de hacer seguimiento al pedido mediante la URL : 'www.ecomarket/tracking/ECM-{tracking_number}'.
+
+Si y solo si el {estado} del pedido es 'retrasado' ofrece una disculpa, menciona el motivo del retraso {notas} 
+y la forma de hacer seguimiento al pedido mediante la URL : 'www.ecomarket/tracking/ECM-{tracking_number}'.
+
+Sino encuentras el pedido {id_pedido} o del {tracking_number}, di que no lo encuentras y finaliza la interacción.
+
+Finaliza agradeciendo de comprar con la compañia Eco Market.
+"""

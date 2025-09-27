@@ -1,0 +1,1 @@
+informa el estado del id_pedido = 123600
